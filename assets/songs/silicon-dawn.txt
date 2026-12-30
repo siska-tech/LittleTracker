@@ -1,0 +1,58 @@
+title         Silicon Dawn
+author        LittleTracker demo
+channels      6
+rows/pattern  64
+speed / bpm   6 / 150
+orders        11
+loop          to order 01
+patterns      37 used of 128 slots (2368 of 8192 pool cells)
+samples       0 (0 bytes)
+
+instruments:
+  01 Chip Lead        PSG pulse       vol 42  adsr   1  60 110  40
+  02 Retro Piano      PSG pulse       vol 34  adsr   1  88  18  64
+  03 Bass             PSG pulse       vol 56  adsr   1  66  70  34
+  04 Kick             PSG sine        vol 64  adsr   1  72   0  40
+  05 Snare            PSG noise       vol 56  adsr   1  70   0  50
+  06 Hi-hat           PSG noise       vol 36  adsr   1  56   0  30
+  07 Pluck            wavetable       vol 40  adsr   1  74   0  60
+  08 Tom              PSG triangle    vol 60  adsr   1  78   0  50
+  09 Crash            PSG noise       vol 30  adsr   1  92   0  70
+
+order list (pattern id per channel, -- = empty):
+  00: -- -- 00 01 02 03
+  01: 04 05 06 07 08 09
+  02: 0A 05 06 0B 08 0C
+  03: 0D 0E 0F 07 10 11
+  04: 12 13 14 15 10 16
+  05: 17 18 19 1A 1B 03
+  06: 1C 1D 1E 1F 20 --
+  07: 04 05 06 07 08 09
+  08: 0D 0E 0F 07 10 11
+  09: 12 13 14 15 10 16
+  0A: 21 05 22 23 24 03
+
+mood          bright chiptune opener (title screen / stage 1), A minor, 150 BPM
+loop point    [3104768] (frames at 44100 Hz)
+body          70.40 s before the fade
+max voices    6
+limiter       1605 frames
+LTM1 == LTRK  identical samples
+LTRK bytes    6706
+LTM1 bytes    6431
+
+analysis (44100 Hz render):
+duration      74.41 s (3281408 frames)
+peak          30217 (-0.70 dBFS)
+rms           -13.89 dBFS
+clipped       0 samples
+dc offset     L -0.00002 R -0.00001 (full scale)
+lead silence  0.000 s
+max gap       0.006 s (inner silence)
+max step      0.755 FS
+L/R corr      0.976
+loop seam 1   1.10x the 99.9th percentile step
+
+result        PASS
+
+reproduce:    lttool demo <dir>   (generator: tools/src/demos/silicon_dawn.rs)

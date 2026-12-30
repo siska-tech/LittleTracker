@@ -1,0 +1,55 @@
+title         Midnight Terminal
+author        LittleTracker demo
+channels      8
+rows/pattern  64
+speed / bpm   6 / 100
+orders        8
+loop          to order 01
+patterns      22 used of 128 slots (1408 of 8192 pool cells)
+samples       0 (0 bytes)
+
+instruments:
+  01 Lead             PSG saw         vol 40  adsr   8  70 100  50
+  02 FM E.Piano       2-op FM         vol 40  adsr   1  96  30  70
+  03 Night Bass       PSG saw         vol 50  adsr   1  70  64  30
+  04 Kick             PSG sine        vol 64  adsr   1  72   0  40
+  05 Snare            PSG noise       vol 56  adsr   1  80   0  60
+  06 Hi-hat           PSG noise       vol 26  adsr   1  56   0  30
+  07 Strings          wavetable       vol 28  adsr  74  90 110  84
+  08 Pluck            wavetable       vol 30  adsr   1  74   0  60
+  09 Crash            PSG noise       vol 26  adsr   1  96   0  80
+
+order list (pattern id per channel, -- = empty):
+  00: -- -- -- 00 -- 01 02 03
+  01: 04 05 06 07 08 01 02 03
+  02: 09 05 06 0A 08 01 02 03
+  03: 0B 0C 0D 07 0E 0F 10 11
+  04: 12 0C 0D 0A 0E 0F 10 11
+  05: 09 13 14 -- 15 01 02 03
+  06: 0B 0C 0D 07 0E 0F 10 11
+  07: 12 0C 0D 0A 0E 0F 10 11
+
+mood          night-time synthwave, F minor, 100 BPM
+loop point    [3387136] (frames at 44100 Hz)
+body          76.81 s before the fade
+max voices    8
+limiter       59 frames
+LTM1 == LTRK  identical samples
+LTRK bytes    3831
+LTM1 bytes    3631
+
+analysis (44100 Hz render):
+duration      80.81 s (3563776 frames)
+peak          27388 (-1.56 dBFS)
+rms           -17.36 dBFS
+clipped       0 samples
+dc offset     L -0.00000 R -0.00000 (full scale)
+lead silence  0.000 s
+max gap       0.006 s (inner silence)
+max step      0.649 FS
+L/R corr      0.910
+loop seam 1   0.85x the 99.9th percentile step
+
+result        PASS
+
+reproduce:    lttool demo <dir>   (generator: tools/src/demos/midnight_terminal.rs)

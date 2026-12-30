@@ -1,0 +1,10 @@
+[package]
+name = "littletracker-studio"
+description = "LittleTracker Studio: no_std tracker UI (screens, editing, undo, i18n, visualization) drawn into 320x320 RGB565 bands"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+littletracker-engine = { path = "../engine" }

@@ -1,0 +1,54 @@
+title         Crystal Cavern
+author        LittleTracker demo
+channels      8
+rows/pattern  64
+speed / bpm   6 / 90
+orders        8
+loop          to order 01
+patterns      29 used of 128 slots (1856 of 8192 pool cells)
+samples       0 (0 bytes)
+
+instruments:
+  01 Bell             2-op FM         vol 46  adsr   1 104   0  96
+  02 Pad              wavetable       vol 30  adsr  84  90 100  88
+  03 Cave Bass        PSG triangle    vol 60  adsr   6  84  96  50
+  04 Drip             wavetable       vol 30  adsr   1  66   0  56
+  05 Shaker           PSG noise       vol 18  adsr   1  56   0  30
+  06 Kick             PSG sine        vol 46  adsr   1  72   0  40
+  07 Snare            PSG noise       vol 30  adsr   1  70   0  50
+  08 Bell Echo        2-op FM         vol 26  adsr   1 104   0  96
+
+order list (pattern id per channel, -- = empty):
+  00: -- -- 00 01 -- 02 -- 03
+  01: 04 05 00 01 06 02 07 03
+  02: 08 09 00 01 06 02 07 03
+  03: 0A 0B 0C 0D 0E 0F 07 03
+  04: 10 11 12 13 14 15 16 17
+  05: 04 05 00 01 06 02 07 03
+  06: 18 19 0C 0D 0E 0F 07 03
+  07: 1A 1B 00 01 1C 02 -- 03
+
+mood          slow glassy exploration theme, D dorian, 90 BPM
+loop point    [3763456] (frames at 44100 Hz)
+body          85.34 s before the fade
+max voices    8
+limiter       101 frames
+LTM1 == LTRK  identical samples
+LTRK bytes    2879
+LTM1 bytes    2649
+
+analysis (44100 Hz render):
+duration      89.34 s (3940096 frames)
+peak          26970 (-1.69 dBFS)
+rms           -16.18 dBFS
+clipped       0 samples
+dc offset     L -0.00000 R -0.00000 (full scale)
+lead silence  0.000 s
+max gap       0.005 s (inner silence)
+max step      0.720 FS
+L/R corr      0.891
+loop seam 1   1.03x the 99.9th percentile step
+
+result        PASS
+
+reproduce:    lttool demo <dir>   (generator: tools/src/demos/crystal_cavern.rs)

@@ -1,0 +1,32 @@
+# Separate workspace: built only for thumbv6m-none-eabi with the module
+# linker script (see Build.ps1). Host tests: `cargo test --manifest-path xap/Cargo.toml`.
+[workspace]
+
+[package]
+name = "littletracker-xap"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+littledors-sdk = { git = "https://github.com/siska-tech/LittleDOrS.git", tag = "v0.1.0" }
+littletracker-engine = { path = "../engine" }
+littletracker-studio = { path = "../studio" }
+
+[[bin]]
+name = "ltracker"
+path = "main.rs"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = "s"
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
+
+# The audio path stays fast; the UI and file code favour size.
+[profile.release.package.littletracker-engine]
+opt-level = 3

@@ -1,0 +1,23 @@
+[package]
+name = "littletracker-engine"
+description = "LittleTracker reusable no_std music and sound-effect engine (PSG, wavetable, 2-op FM, PCM, tracker sequencer, LTRK/LTM1)"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+build = "build.rs"
+
+[features]
+default = ["wavetable", "fm", "pcm", "editor", "mod-import"]
+# Synthesis methods. PSG is always present.
+wavetable = []
+fm = []
+pcm = []
+# Editable Song model, LTRK writer, LTM1 writer (Tracker Studio, host tools).
+editor = []
+# ProTracker MOD import (needs `editor` and `pcm`).
+mod-import = ["editor", "pcm"]
+# Per-voice oscilloscope capture (Engine::scope_voice, 512 B per voice).
+voice-scope = []
+
+[dependencies]

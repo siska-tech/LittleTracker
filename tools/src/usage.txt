@@ -1,0 +1,15 @@
+lttool — LittleTracker host tool
+
+  lttool render <song.ltrk|song.mod|bank.ltm1[:N]> <out.wav> [--rate HZ] [--loops N] [--fade MS] [--low]
+  lttool info <file>
+  lttool validate <file>...
+  lttool convert <out.ltm1> <song.ltrk>... [--sfx <src.ltrk>:<pattern-hex>:<priority>]...
+  lttool import-mod <in.mod> <out.ltrk>
+  lttool demo <out-dir> [--rate HZ] [--no-wav]
+  lttool presets <out-dir>
+  lttool analyze <file.wav> [--loop-frame N]...
+  lttool fuzz [--cases N] [--seed N]
+  lttool bench [--seconds N]
+  lttool game-demo <out-dir> [--rate HZ]
+  lttool screens <out-dir> [--scale N]   Studio screenshots (host simulation)
+  lttool video <out.mp4> [--fps N]       scripted Studio tour video (host simulation)

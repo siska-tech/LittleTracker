@@ -1,0 +1,57 @@
+title         Beyond the Horizon
+author        LittleTracker demo
+channels      8
+rows/pattern  64
+speed / bpm   6 / 120
+orders        9
+loop          none (song ends)
+patterns      43 used of 128 slots (2752 of 8192 pool cells)
+samples       0 (0 bytes)
+
+instruments:
+  01 Horizon Lead     PSG pulse       vol 42  adsr   4  70 104  50
+  02 Strings          wavetable       vol 30  adsr  74  90 110  84
+  03 Pad              wavetable       vol 30  adsr  84  90 100  88
+  04 FM Bass          2-op FM         vol 52  adsr   1  80  60  36
+  05 Kick             PSG sine        vol 64  adsr   1  72   0  40
+  06 Snare            PSG noise       vol 56  adsr   1  70   0  50
+  07 Hi-hat           PSG noise       vol 28  adsr   1  56   0  30
+  08 Pluck            wavetable       vol 28  adsr   1  74   0  60
+  09 Bell             2-op FM         vol 34  adsr   1 104   0  96
+  0A Crash            PSG noise       vol 30  adsr   1  98   0  84
+  0B Tom              PSG triangle    vol 60  adsr   1  78   0  50
+
+order list (pattern id per channel, -- = empty):
+  00: -- -- 00 01 -- 02 03 04
+  01: 05 06 00 07 08 09 03 --
+  02: 0A 0B 00 07 0C 09 03 --
+  03: 0D 0E 0F 10 11 12 13 --
+  04: 14 15 16 17 0C 12 18 --
+  05: 19 1A 1B 1C 1D 1E 1F --
+  06: 0D 0E 0F 10 11 20 13 21
+  07: 14 15 16 17 0C 20 18 22
+  08: 23 24 25 26 27 28 29 2A
+
+mood          ending / credits anthem, G major, 120 BPM, plays once
+loop point    [] (frames at 44100 Hz)
+body          72.01 s before the fade
+max voices    8
+limiter       693 frames
+LTM1 == LTRK  identical samples
+LTRK bytes    5960
+LTM1 bytes    5645
+
+analysis (44100 Hz render):
+duration      73.51 s (3241728 frames)
+peak          29677 (-0.86 dBFS)
+rms           -14.51 dBFS
+clipped       0 samples
+dc offset     L -0.00000 R -0.00000 (full scale)
+lead silence  0.000 s
+max gap       0.002 s (inner silence)
+max step      1.001 FS
+L/R corr      0.974
+
+result        PASS
+
+reproduce:    lttool demo <dir>   (generator: tools/src/demos/beyond_the_horizon.rs)

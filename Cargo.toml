@@ -1,0 +1,22 @@
+# LittleTracker. An independent workspace: building it never touches the
+# Core workspace, the standard-apps workspace or their lockfiles. The XAP
+# shell (xap/) is excluded and built for thumbv6m on its own, like apps/xap.
+[workspace]
+members = ["engine", "studio", "tools"]
+exclude = ["xap"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+version = "0.1.0"
+license = "Apache-2.0"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
